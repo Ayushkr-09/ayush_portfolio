@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — Scene Not Found</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Bebas+Neue&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── ROOT ── */
+:root {
+  --black:   #080709;
+  --deep:    #0d0c0f;
+  --smoke:   #1a1820;
+  --amber:   #c9882a;
+  --gold:    #d4af6a;
+  --cream:   #f0ead8;
+  --muted:   #7a6e5e;
+  --frost:   #4a8fa8;
+  --crimson: #8b1e3f;
+}
+
+/* ── BASE ── */
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--black);
+  color: var(--cream);
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  cursor: default;
+}
+
+/* ═══════════════════════════
+   FILM GRAIN OVERLAY
+═══════════════════════════ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.07'/%3E%3C/svg%3E");
+  opacity: 0.6;
+  mix-blend-mode: overlay;
+}
+
+/* ═══════════════════════════
+   FILM STRIP — top + bottom
+═══════════════════════════ */
+.filmstrip {
+  position: fixed;
+  left: 0; right: 0;
+  height: 44px;
+  background: #050404;
+  border-top: 2px solid #1a1818;
+  border-bottom: 2px solid #1a1818;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  overflow: hidden;
+}
+.filmstrip.top    { top: 0; }
+.filmstrip.bottom { bottom: 0; }
+
+.filmstrip::before,
+.filmstrip::after {
+  content: '';
+  display: block;
+  flex-shrink: 0;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0; top: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 14px,
+    #ffffff0a 14px,
+    #ffffff0a 15px,
+    transparent 15px,
+    transparent 22px,
+    #ffffff04 22px,
+    #ffffff04 37px,
+    #1a1818 37px,
+    #1a1818 38px,
+    transparent 38px,
+    transparent 44px
+  );
+}
+
+/* Film perforations */
+.perforation-strip {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 0;
+  display: flex;
+  gap: 0;
+  animation: filmroll 18s linear infinite;
+  white-space: nowrap;
+}
+
+.perf {
+  display: inline-block;
+  width: 20px;
+  height: 18px;
+  border: 1.5px solid #2a2828;
+  border-radius: 3px;
+  background: #000;
+  margin: 0 14px;
+  flex-shrink: 0;
+}
+
+@keyframes filmroll {
+  from { transform: translateY(-50%) translateX(0); }
+  to   { transform: translateY(-50%) translateX(-680px); }
+}
+
+/* ═══════════════════════════
+   VERTICAL FILM STRIPS — sides
+═══════════════════════════ */
+.side-strip {
+  position: fixed;
+  top: 0; bottom: 0;
+  width: 36px;
+  background: #070606;
+  border-right: 1.5px solid #1c1a1a;
+  z-index: 40;
+  overflow: hidden;
+}
+.side-strip.right {
+  right: 0; left: auto;
+  border-right: none;
+  border-left: 1.5px solid #1c1a1a;
+}
+
+.side-perfs {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  animation: sideroll 20s linear infinite;
+}
+.side-strip.right .side-perfs { animation-direction: reverse; }
+
+.side-perf {
+  width: 18px;
+  height: 22px;
+  border: 1.5px solid #2a2626;
+  border-radius: 3px;
+  background: #020101;
+  margin: 14px 0;
+  flex-shrink: 0;
+}
+
+@keyframes sideroll {
+  from { transform: translateX(-50%) translateY(0); }
+  to   { transform: translateX(-50%) translateY(-720px); }
+}
+
+/* ═══════════════════════════
+   VIGNETTE
+═══════════════════════════ */
+.vignette {
+  position: fixed;
+  inset: 44px 36px;
+  pointer-events: none;
+  z-index: 30;
+  background:
+    radial-gradient(ellipse 100% 100% at 50% 50%,
+      transparent 35%,
+      rgba(0,0,0,0.75) 100%);
+}
+
+/* ═══════════════════════════
+   LIGHT LEAK
+═══════════════════════════ */
+.light-leak {
+  position: fixed;
+  pointer-events: none;
+  z-index: 25;
+}
+.light-leak.tl {
+  top: 44px; left: 36px;
+  width: 340px; height: 220px;
+  background: radial-gradient(ellipse at 0% 0%,
+    rgba(201,136,42,0.12) 0%,
+    transparent 70%);
+  animation: leakpulse 6s ease-in-out infinite alternate;
+}
+.light-leak.br {
+  bottom: 44px; right: 36px;
+  width: 300px; height: 200px;
+  background: radial-gradient(ellipse at 100% 100%,
+    rgba(139,30,63,0.1) 0%,
+    transparent 70%);
+  animation: leakpulse 8s ease-in-out 2s infinite alternate;
+}
+@keyframes leakpulse {
+  from { opacity: 0.5; }
+  to   { opacity: 1; }
+}
+
+/* ═══════════════════════════
+   SCENE LINES (cinematic scope)
+═══════════════════════════ */
+.scope-bar {
+  position: fixed;
+  left: 36px; right: 36px;
+  height: 62px;
+  background: #000;
+  z-index: 20;
+  pointer-events: none;
+}
+.scope-bar.top    { top:    44px; }
+.scope-bar.bottom { bottom: 44px; }
+
+/* ═══════════════════════════
+   MAIN STAGE
+═══════════════════════════ */
+.stage {
+  position: fixed;
+  inset: 106px 36px;  /* inside scope bars + filmstrip */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ═══════════════════════════
+   BACKGROUND SCENE GRID
+═══════════════════════════ */
+.scene-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(201,136,42,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,136,42,0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 50%,
+    rgba(0,0,0,0.6) 0%, transparent 100%);
+}
+
+/* Horizon line */
+.scene-grid::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 5%;
+  right: 5%;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent, rgba(201,136,42,0.2) 20%, rgba(201,136,42,0.2) 80%, transparent);
+  transform: translateY(-50%);
+}
+
+/* ═══════════════════════════
+   SLATE CLAPPER ICON
+═══════════════════════════ */
+.clapper {
+  position: relative;
+  margin-bottom: 28px;
+  animation: floatclap 4s ease-in-out infinite;
+}
+
+@keyframes floatclap {
+  0%,100% { transform: translateY(0) rotate(-1deg); }
+  50%      { transform: translateY(-8px) rotate(1deg); }
+}
+
+.clapper-body {
+  width: 120px;
+  height: 82px;
+  background: #111;
+  border: 1.5px solid #2a2828;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Clapper stripes */
+.clapper-body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    #1a1818 0px, #1a1818 8px,
+    #2c2828 8px, #2c2828 16px
+  );
+  opacity: 0.5;
+}
+
+.clapper-body::after {
+  content: '404';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.4rem;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  text-shadow: 0 0 20px rgba(201,136,42,0.4);
+}
+
+.clapper-top {
+  width: 124px;
+  height: 22px;
+  background: #0e0e0e;
+  border: 1.5px solid #2a2828;
+  border-radius: 3px 3px 0 0;
+  position: absolute;
+  top: -22px;
+  left: -2px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  gap: 0;
+  overflow: hidden;
+  transform-origin: left center;
+  animation: clapsnap 7s ease-in-out infinite;
+}
+
+@keyframes clapsnap {
+  0%,85%,100% { transform: rotate(0deg); }
+  90%          { transform: rotate(-28deg); }
+  95%          { transform: rotate(0deg); }
+}
+
+.clapper-top::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    #111 0px, #111 6px,
+    #c9882a33 6px, #c9882a33 12px
+  );
+}
+
+/* ═══════════════════════════
+   MAIN CONTENT
+═══════════════════════════ */
+.content {
+  text-align: center;
+  position: relative;
+  z-index: 5;
+  animation: fadein 1.2s ease both;
+}
+
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Scene title tag */
+.scene-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 18px;
+  animation: fadein 1.2s 0.1s ease both;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+.scene-tag::before,
+.scene-tag::after {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: var(--muted);
+  opacity: 0.5;
+}
+
+/* Giant 404 */
+.four-oh-four {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(7rem, 17vw, 14rem);
+  line-height: 0.85;
+  letter-spacing: 0.05em;
+  background: linear-gradient(
+    160deg,
+    var(--gold) 0%,
+    var(--cream) 42%,
+    var(--amber) 70%,
+    var(--gold) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  display: inline-block;
+  animation: fadein 1.2s 0.2s ease both;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+/* Horizontal scan line over 404 */
+.four-oh-four::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: rgba(201,136,42,0.55);
+  animation: scanline 3.5s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scanline {
+  from { top: 0%;    opacity: 1; }
+  to   { top: 100%;  opacity: 0.3; }
+}
+
+/* Subtitle */
+.subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2.2vw, 1.5rem);
+  font-weight: 300;
+  color: var(--cream);
+  letter-spacing: 0.06em;
+  margin-top: 6px;
+  animation: fadein 1.2s 0.35s ease both;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+/* Description */
+.desc {
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  line-height: 1.9;
+  max-width: 440px;
+  margin: 20px auto 0;
+  animation: fadein 1.2s 0.5s ease both;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+/* ── Roll info ── */
+.roll-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 30px;
+  animation: fadein 1.2s 0.65s ease both;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+.roll-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.roll-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+.roll-value {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  color: var(--amber);
+}
+
+.roll-divider {
+  width: 1px;
+  height: 28px;
+  background: rgba(201,136,42,0.2);
+}
+
+/* ── CTA ── */
+.cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 36px;
+  animation: fadein 1.2s 0.8s ease both;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 11px 30px;
+  background: var(--amber);
+  color: #0a0807;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+  border: 1px solid var(--amber);
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+.btn-primary:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  box-shadow: 0 0 28px rgba(201,136,42,0.35);
+}
+
+.btn-ghost {
+  display: inline-block;
+  padding: 11px 30px;
+  background: transparent;
+  color: var(--amber);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+  border: 1px solid rgba(201,136,42,0.35);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.btn-ghost:hover {
+  background: rgba(201,136,42,0.08);
+  border-color: var(--amber);
+}
+
+/* ═══════════════════════════
+   TIMECODE — bottom right
+═══════════════════════════ */
+.timecode {
+  position: fixed;
+  bottom: 110px;
+  right: 60px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  animation: fadein 1.6s 1s ease both;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+.tc-main {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  color: rgba(201,136,42,0.5);
+}
+
+.tc-sub {
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(201,136,42,0.3);
+}
+
+/* ═══════════════════════════
+   DIRECTOR TAG — bottom left
+═══════════════════════════ */
+.director-tag {
+  position: fixed;
+  bottom: 110px;
+  left: 60px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  animation: fadein 1.6s 1s ease both;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+.dir-label {
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(201,136,42,0.3);
+}
+
+.dir-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: rgba(201,136,42,0.45);
+  letter-spacing: 0.06em;
+}
+
+/* ═══════════════════════════
+   FOCUS PULL LINES — corners
+═══════════════════════════ */
+.corner {
+  position: fixed;
+  width: 22px;
+  height: 22px;
+  z-index: 15;
+  pointer-events: none;
+  opacity: 0.35;
+}
+.corner::before,
+.corner::after {
+  content: '';
+  position: absolute;
+  background: var(--amber);
+}
+.corner::before { width: 100%; height: 1.5px; }
+.corner::after  { width: 1.5px; height: 100%; }
+
+.corner.tl { top: 112px; left: 50px; }
+.corner.tl::before { top: 0; left: 0; }
+.corner.tl::after  { top: 0; left: 0; }
+
+.corner.tr { top: 112px; right: 50px; }
+.corner.tr::before { top: 0; right: 0; left: auto; }
+.corner.tr::after  { top: 0; right: 0; left: auto; }
+
+.corner.bl { bottom: 112px; left: 50px; }
+.corner.bl::before { bottom: 0; top: auto; left: 0; }
+.corner.bl::after  { bottom: 0; top: auto; left: 0; }
+
+.corner.br { bottom: 112px; right: 50px; }
+.corner.br::before { bottom: 0; top: auto; right: 0; left: auto; }
+.corner.br::after  { bottom: 0; top: auto; right: 0; left: auto; }
+
+/* ═══════════════════════════
+   FLICKER ANIMATION
+═══════════════════════════ */
+@keyframes flicker {
+  0%,96%,100% { opacity: 1; }
+  97%          { opacity: 0.85; }
+  98%          { opacity: 1; }
+  99%          { opacity: 0.9; }
+}
+
+.stage {
+  animation: flicker 8s ease-in-out infinite;
+}
+
+</style>
+</head>
+<body>
+
+<!-- Film strips -->
+<div class="filmstrip top">
+  <div class="perforation-strip">
+    <span class="perf"></span><span class="perf"></span><span class="perf"></span>
+    <span class="perf"></span><span class="perf"></span><span class="perf"></span>
+    <span class="perf"></span><span class="perf"></span><span class="perf"></span>
+    <span class="perf"></span><span class="perf"></span><span class="perf"></span>
+    <span class="perf"></span><span class="perf"></span><span class="perf"></span>
+    <span class="perf"></span><span class="perf"></span><span class="perf"></span>
+    <span class="perf"></span><span class="perf"></span><span class="perf"></span>
+    <span class="perf"></span><span class="perf"></span><span class="perf"></span>
+  </div>
+</div>
+<div class="filmstrip bottom">
+  <div class="perforation-strip">
+    <span class="perf"></span><span class="perf"></span><span class="perf"></span>
+    <span class="perf"></span><span class="perf"></span><span class="perf"></span>
+    <span class="perf"></span><span class="perf"></span><span class="perf"></span>
+    <span class="perf"></span><span class="perf"></span><span class="perf"></span>
+    <span class="perf"></span><span class="perf"></span><span class="perf"></span>
+    <span class="perf"></span><span class="perf"></span><span class="perf"></span>
+    <span class="perf"></span><span class="perf"></span><span class="perf"></span>
+    <span class="perf"></span><span class="perf"></span><span class="perf"></span>
+  </div>
+</div>
+
+<!-- Side strips -->
+<div class="side-strip left">
+  <div class="side-perfs">
+    <span class="side-perf"></span><span class="side-perf"></span><span class="side-perf"></span>
+    <span class="side-perf"></span><span class="side-perf"></span><span class="side-perf"></span>
+    <span class="side-perf"></span><span class="side-perf"></span><span class="side-perf"></span>
+    <span class="side-perf"></span><span class="side-perf"></span><span class="side-perf"></span>
+    <span class="side-perf"></span><span class="side-perf"></span><span class="side-perf"></span>
+  </div>
+</div>
+<div class="side-strip right">
+  <div class="side-perfs">
+    <span class="side-perf"></span><span class="side-perf"></span><span class="side-perf"></span>
+    <span class="side-perf"></span><span class="side-perf"></span><span class="side-perf"></span>
+    <span class="side-perf"></span><span class="side-perf"></span><span class="side-perf"></span>
+    <span class="side-perf"></span><span class="side-perf"></span><span class="side-perf"></span>
+    <span class="side-perf"></span><span class="side-perf"></span><span class="side-perf"></span>
+  </div>
+</div>
+
+<!-- Cinematic scope bars -->
+<div class="scope-bar top"></div>
+<div class="scope-bar bottom"></div>
+
+<!-- Light leaks -->
+<div class="light-leak tl"></div>
+<div class="light-leak br"></div>
+
+<!-- Vignette -->
+<div class="vignette"></div>
+
+<!-- Corner focus marks -->
+<div class="corner tl"></div>
+<div class="corner tr"></div>
+<div class="corner bl"></div>
+<div class="corner br"></div>
+
+<!-- Timecode -->
+<div class="timecode">
+  <div class="tc-main">00:00:04:04</div>
+  <div class="tc-sub">Timecode · Error</div>
+</div>
+
+<!-- Director tag -->
+<div class="director-tag">
+  <div class="dir-label">Scene</div>
+  <div class="dir-value">Not Found</div>
+</div>
+
+<!-- Main Stage -->
+<div class="stage">
+  <div class="scene-grid"></div>
+
+  <div class="content">
+
+    <!-- Clapper board -->
+    <div class="clapper">
+      <div class="clapper-body">
+        <div class="clapper-top"></div>
+      </div>
+    </div>
+
+    <!-- Scene label -->
+    <div class="scene-tag">Scene missing</div>
+
+    <!-- 404 -->
+    <div class="four-oh-four">404</div>
+
+    <!-- Subtitle -->
+    <div class="subtitle">The frame you seek was never shot.</div>
+
+    <!-- Description -->
+    <p class="desc">
+      This scene has been cut from the final reel.<br>
+      Perhaps it was left on the editing floor — or never written at all.
+    </p>
+
+    <!-- Roll info -->
+    <div class="roll-info">
+      <div class="roll-item">
+        <span class="roll-label">Roll</span>
+        <span class="roll-value">NaN</span>
+      </div>
+      <div class="roll-divider"></div>
+      <div class="roll-item">
+        <span class="roll-label">Scene</span>
+        <span class="roll-value">404</span>
+      </div>
+      <div class="roll-divider"></div>
+      <div class="roll-item">
+        <span class="roll-label">Take</span>
+        <span class="roll-value">∞</span>
+      </div>
+      <div class="roll-divider"></div>
+      <div class="roll-item">
+        <span class="roll-label">Status</span>
+        <span class="roll-value">Cut</span>
+      </div>
+    </div>
+
+    <!-- CTAs -->
+    <div class="cta-row">
+      <a href="#" class="btn-primary">Back to Main Stage</a>
+      <a href="javascript:history.back()" class="btn-ghost">Rewind Scene</a>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
